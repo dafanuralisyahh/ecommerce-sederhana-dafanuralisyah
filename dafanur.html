@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYASYA COLLECTION — Signature Hijab & Modest Wear</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #c9907a;
+    --primary-soft: #f5e8e0;
+    --sage: #94a684;
+    --sand: #faf6f2;
+    --ink: #2c2420;
+    --muted: #9a8a82;
+    --white: #ffffff;
+    --shadow: rgba(44, 36, 32, 0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--sand); color: var(--ink); font-family: 'Jost', sans-serif; scroll-behavior: smooth; }
+
+  /* --- Top Bar & Header --- */
+  .top-bar { background: var(--ink); color: var(--white); text-align: center; padding: 8px 0; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+  
+  header {
+    background: rgba(255, 255, 255, 0.95); position: sticky; top: 0; z-index: 1000;
+    padding: 20px 5%; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 2px 15px var(--shadow);
+  }
+
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; letter-spacing: 6px; text-decoration: none; color: var(--ink); }
+  
+  nav a { margin: 0 15px; text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px; transition: 0.3s; }
+  nav a:hover { color: var(--primary); }
+
+  /* --- Hero Banner --- */
+  .hero { 
+    height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center;
+    background: linear-gradient(rgba(245,232,224,0.7), rgba(245,232,224,0.7)), url('https://images.unsplash.com/photo-1620760195507-6c2e367469a8?q=80&w=1600&auto=format&fit=crop');
+    background-size: cover; background-position: center;
+  }
+  .hero-inner { max-width: 700px; padding: 20px; }
+  .hero-inner h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 5vw, 65px); margin-bottom: 20px; font-weight: 400; }
+  .hero-inner p { font-size: 15px; color: var(--muted); margin-bottom: 30px; letter-spacing: 0.5px; }
+
+  .btn { display: inline-block; padding: 15px 45px; background: var(--ink); color: var(--white); text-decoration: none; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; transition: 0.3s; }
+  .btn:hover { background: var(--primary); transform: translateY(-3px); }
+
+  /* --- Section Settings --- */
+  .section { padding: 80px 5%; }
+  .section-header { text-align: center; margin-bottom: 50px; }
+  .section-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 38px; margin-bottom: 10px; }
+  .section-header p { color: var(--muted); font-size: 14px; text-transform: uppercase; letter-spacing: 2px; }
+
+  /* --- Main Gallery (5 Products) --- */
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px; }
+  .p-card { background: var(--white); padding: 12px; transition: 0.4s; border: 1px solid transparent; }
+  .p-card:hover { border-color: var(--primary-soft); box-shadow: 0 15px 30px var(--shadow); }
+  
+  .p-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: #eee; margin-bottom: 15px; }
+  .p-tag { font-size: 9px; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+  .p-title { font-family: 'Cormorant Garamond', serif; font-size: 19px; margin: 5px 0; font-weight: 600; display: block; text-decoration: none; color: var(--ink); }
+  .p-price { font-weight: 600; color: var(--ink); font-size: 15px; }
+  .p-rating { color: #f1c40f; font-size: 11px; margin-top: 5px; }
+
+  /* --- Suggestion Section (3 Products) --- */
+  .suggestions { background: var(--white); border-top: 1px solid #eee; }
+  .s-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1000px; margin: 0 auto; }
+
+  /* --- Testimonials (Kata Mereka) --- */
+  .testimonials { background: var(--primary-soft); }
+  .testi-flex { display: flex; gap: 20px; overflow-x: auto; padding: 20px 0; }
+  .testi-card { min-width: 300px; background: var(--white); padding: 30px; border-radius: 4px; box-shadow: 5px 5px 20px var(--shadow); }
+  .testi-quote { font-style: italic; font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+  .testi-user { display: flex; align-items: center; gap: 12px; }
+  .user-img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+  .user-name { font-size: 12px; font-weight: 600; text-transform: uppercase; }
+
+  /* --- Footer --- */
+  footer { background: var(--ink); color: var(--white); padding: 60px 5% 30px; }
+  .f-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 40px; }
+  .f-logo { font-family: 'Cormorant Garamond', serif; font-size: 26px; letter-spacing: 4px; margin-bottom: 15px; display: block; }
+  .f-links a { display: block; color: #aaa; text-decoration: none; font-size: 13px; margin-bottom: 8px; transition: 0.3s; }
+  .f-links a:hover { color: var(--white); }
+  .copyright { text-align: center; padding-top: 30px; font-size: 11px; color: #666; letter-spacing: 1px; }
+
+  @media (max-width: 768px) {
+    .f-grid, .s-grid { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">Selamat Datang di SYASYA COLLECTION Official Shop</div>
+
+<header>
+  <a href="#" class="logo">SYASYA COLLETION</a>
+  <nav>
+    <a href="#etalase">Etalase Utama</a>
+    <a href="#rekomendasi">Saran Untukmu</a>
+    <a href="#ulasan">Ulasan</a>
+  </nav>
+  <div style="font-size: 18px;">🔍 &nbsp; 👤 &nbsp; 🛒</div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Cerita Cantik di Setiap Langkahmu.</h1>
+    <p>Lebih dari sekadar penutup, koleksi SYASYA hadir dengan pilihan warna bumi yang menenangkan. Tekstur selembut awan yang tidak mudah kusut, siap menemani setiap momen berhargamu dengan penuh percaya diri.</p>
+    <a href="#etalase" class="btn">Jelajahi Koleksi</a>
+  </div>
+</section>
+
+<section class="section" id="etalase">
+  <div class="section-header">
+    <p>Koleksi Unggulan</p>
+    <h2>Etalase Utama</h2>
+  </div>
+  
+  <div class="product-grid">
+    <div class="p-card">
+      <img src="c:\Users\user\Downloads\WhatsApp Image 2026-04-23 at 17.16.55 (4).jpeg" class="p-img" alt="Produk 1">
+      <span class="p-tag">Terlaris</span>
+      <a href="#" class="p-title">Hijab Paris Jadul Premium</a>
+      <div class="p-price">Rp 20.000</div>
+      <div class="p-rating">★★★★★ (120)</div>
+      <button class="add-cart-btn">Tambah ke Keranjang</button>
+    </div>
+    <div class="p-card">
+      <img src="c:\Users\user\Downloads\WhatsApp Image 2026-04-26 at 21.57.42.jpeg" class="p-img" alt="Produk 2">
+      <span class="p-tag">Premium</span>
+      <a href="#" class="p-title">Hijab Bella Square</a>
+      <div class="p-price">Rp 15.000</div>
+      <div class="p-rating">★★★★★ (85)</div>
+      <button class="add-cart-btn">Tambah ke Keranjang</button>
+    </div>
+    <div class="p-card">
+      <img src="c:\Users\user\Downloads\WhatsApp Image 2026-04-26 at 21.57.41 (1).jpeg" class="p-img" alt="Produk 3">
+      <span class="p-tag">Favorit</span>
+      <a href="#" class="p-title">Hijab Series Scraf Motif</a>
+      <div class="p-price">Rp 35.000</div>
+      <div class="p-rating">★★★★★ (210)</div>
+      <button class="add-cart-btn">Tambah ke Keranjang</button>
+    </div>
+    <div class="p-card">
+      <img src="c:\Users\user\Downloads\WhatsApp Image 2026-04-26 at 21.57.41.jpeg" class="p-img" alt="Produk 4">
+      <span class="p-tag">Terbaru</span>
+      <a href="#" class="p-title">Viscose Rayon Premium</a>
+      <div class="p-price">Rp 45.000</div>
+      <div class="p-rating">★★★★☆ (56)</div>
+      <button class="add-cart-btn">Tambah ke Keranjang</button>
+    </div>
+    <div class="p-card">
+      <img src="c:\Users\user\Downloads\WhatsApp Image 2026-04-26 at 21.57.41 (2).jpeg" class="p-img" alt="Produk 5">
+      <span class="p-tag">Hot Item</span>
+      <a href="#" class="p-title">Inner Basic Tali</a>
+      <div class="p-price">Rp 15.000</div>
+      <div class="p-rating">★★★★★ (92)</div>
+      <button class="add-cart-btn">Tambah ke Keranjang</button>
+    </div>
+  </div>
+</section>
+
+<section class="section suggestions" id="rekomendasi">
+  <div class="section-header">
+    <p>Mungkin Kamu Suka</p>
+    <h2>Saran Untukmu</h2>
+  </div>
+  
+  <div class="s-grid">
+    <div class="p-card">
+      <img src="c:\Users\user\Downloads\WhatsApp Image 2026-04-23 at 17.16.55 (4).jpeg" class="p-img" alt="Saran 1">
+      <a href="#" class="p-title">Hijab Paris Jadul Premium</a>
+      <div class="p-price">Rp 20.000</div>
+      <button class="add-cart-btn">Tambah ke Keranjang</button>
+    </div>
+    <div class="p-card">
+      <img src="c:\Users\user\Downloads\WhatsApp Image 2026-04-26 at 21.57.41 (1).jpeg" class="p-img" alt="Saran 2">
+      <a href="#" class="p-title">Hijab Series Scraf Motif</a>
+      <div class="p-price">Rp 35.000</div>
+      <button class="add-cart-btn">Tambah ke Keranjang</button>
+    </div>
+    <div class="p-card">
+      <img src="c:\Users\user\Downloads\WhatsApp Image 2026-04-26 at 21.57.41 (2).jpeg" class="p-img" alt="Saran 3">
+      <a href="#" class="p-title">Inner Basic Tali</a>
+      <div class="p-price">Rp 15.000</div>
+      <button class="btn-add" onclick="updateCart()">Tambah ke Keranjang</button>
+    </div>
+  </div>
+</section>
+
+<section class="section testimonials" id="ulasan">
+  <div class="section-header">
+    <p>Testimoni Pelanggan</p>
+    <h2>Kata Mereka</h2>
+  </div>
+  
+  <div class="testi-flex">
+    <div class="testi-card">
+      <p class="testi-quote">"Warnanya bener-bener nyata sesuai foto, bahannya dingin dan nggak licin sama sekali. Puas banget!"</p>
+      <div class="testi-user">
+        <div class="user-info">
+          <div class="user-name">Adinda Kirana</div>
+          <div style="font-size: 10px; color: var(--primary);">Verified Buyer</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"Pengiriman super cepat dan bahannya sangat premium. Cocok buat kado temen."</p>
+      <div class="testi-user">
+        <div class="user-info">
+          <div class="user-name">Sela Rahayu</div>
+          <div style="font-size: 10px; color: var(--primary);">Verified Buyer</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"Hijab paris tegak paripurna di dahi. Bakal jadi langganan tetap di sini!"</p>
+      <div class="testi-user">
+        <div class="user-info">
+          <div class="user-name">Nurul Huda</div>
+          <div style="font-size: 10px; color: var(--primary);">Verified Buyer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-grid">
+    <div>
+      <span class="f-logo">SYASYA COLLECTION — Elegansi Dalam Sederhana </span>
+      <p style="font-size: 13px; color: #888; line-height: 1.8;">
+
+Menghadirkan kurasi hijab premium yang memadukan kelembutan warna earth tone dengan kualitas material voal terbaik. Dirancang untuk wanita yang menghargai detail, kenyamanan, dan tampilan yang tak lekang oleh waktu. Sempurnakan setiap langkah anggunmu bersama koleksi signature dari SYASYA.
+
+<div> </div>✨ Crafted for your timeless elegance.</p>
+    </div>
+    <div class="f-links">
+      <h4 style="margin-bottom: 15px; font-size: 12px; letter-spacing: 2px;">BELANJA</h4>
+      <a href="#">Semua Produk</a>
+      <a href="#">Hijab Square</a>
+      <a href="#">Pashmina</a>
+      <a href="#">Inner & Aksesoris</a>
+    </div>
+    <div class="f-links">
+      <h4 style="margin-bottom: 15px; font-size: 12px; letter-spacing: 2px;">DUKUNGAN</h4>
+      <a href="#">Lacak Pesanan</a>
+      <a href="#">Cara Mencuci</a>
+      <a href="#">Kebijakan Retur</a>
+      <a href="#">Hubungi Kami</a>
+    </div>
+    <div>
+      <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 32px; margin-bottom: 20px;">Hubungi Kami</h2>
+      <p style="margin-bottom: 10px;"><strong>WA:</strong> +62 812-3456-789</p>
+      <p style="margin-bottom: 10px;"><strong>Email:</strong> hello@syasya.com</p>
+      <p><strong>Lokasi:</strong> Bandung, Indonesia</p>
+    </div>
+</body>
+</html>
+
